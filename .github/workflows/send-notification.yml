@@ -1,0 +1,13 @@
+name: Send AI Agent Notification
+on:
+  repository_dispatch:
+    types: [ai_alert] # Triggered by our Python Agent
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Notification to Phone
+        run: |
+          curl -X POST -d "message=${{ github.event.client_payload.message }}" \
+          ${{ secrets.NOTIFY_URL }}
